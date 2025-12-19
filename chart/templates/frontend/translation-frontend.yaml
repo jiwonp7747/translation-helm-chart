@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: "{{ .Values.appName }}-frontend-deploy"
+  labels:
+    app: "{{.Values.appName}}-frontend-deploy"
+  namespace: {{ .Release.Namespace }}
+spec:
+  replicas: {{ .Values.backend.replicaCount }}
+  selector:
+    matchLabels:
+      app: "{{.Values.appName}}-frontend"
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: "{{.Values.appName}}-frontend"
+    spec:
+      containers:
+      - image: "jiwon9908/translation-frontend:{{ .Values.frontend.image.tag | default .Chart.AppVersion }}"
+        name: "{{.Values.appName}}-frontend"
+        resources: {}
+        env:
+          - name: REACT_APP_API_URL
+            value: "{{ .Values.appName}}-backend-svc:{{.Values.backend.port}}"
