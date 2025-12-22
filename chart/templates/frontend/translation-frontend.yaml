@@ -22,4 +22,4 @@ spec:
         resources: {}
         env:
           - name: REACT_APP_API_URL
-            value: "{{ .Values.appName}}-backend-svc:{{.Values.backend.port}}"
+            value: "{{ .Values.appName}}-backend-svc:{{.Values.backend.port.containerPort}}"
