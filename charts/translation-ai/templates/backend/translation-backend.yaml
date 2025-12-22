@@ -18,6 +18,7 @@ spec:
     spec:
       containers:
       - image: "jiwon9908/translation-backend:{{ .Values.backend.image.tag | default .Chart.AppVersion }}"
+        imagePullPolicy: Always
         name: "{{.Values.appName}}-backend"
         resources: {}
         envFrom:
