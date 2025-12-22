@@ -17,7 +17,7 @@ spec:
         app: "{{.Values.appName}}-frontend"
     spec:
       containers:
-      - image: "jiwon9908/translation-frontend:{{ .Values.frontend.image.tag | default .Chart.AppVersion }}"
+      - image: "jiwon9908/translation-frontend:{{ .Chart.AppVersion }}"
         imagePullPolicy: Always
         name: "{{.Values.appName}}-frontend"
         resources: {}
