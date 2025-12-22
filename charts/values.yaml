@@ -53,5 +53,3 @@ db:
   user: "postgres"
   secret:
     password: "password"
-
-
