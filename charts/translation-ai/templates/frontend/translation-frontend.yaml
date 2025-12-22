@@ -23,4 +23,21 @@ spec:
         resources: {}
         env:
           - name: REACT_APP_API_URL
-            value: "localhost:{{.Values.backend.port.nodePort}}"
+            value: >-
+              {{- /* 1. 호스트 결정: apiUrl이 있으면 사용, 없으면 localhost */ -}}
+              {{- $host := .Values.backend.apiUrl | default "localhost" -}}
+
+              {{- /* 2. 포트 결정 로직 */ -}}
+              {{- $port := .Values.backend.apiPort -}}
+              {{- if not $port -}}
+                {{- if eq .Values.backend.port.type "NodePort" -}}
+                  {{- /* 2-1. apiPort가 없고 NodePort 타입이면 nodePort 사용 */ -}}
+                  {{- $port = .Values.backend.port.nodePort -}}
+                {{- else -}}
+                  {{- /* 2-2. 그 외의 경우(ClusterIP 등)는 containerPort 사용 */ -}}
+                  {{- $port = .Values.backend.port.containerPort -}}
+                {{- end -}}
+              {{- end -}}
+
+              {{- /* 3. 최종 결합 */ -}}
+              http://{{ $host }}:{{ $port }}

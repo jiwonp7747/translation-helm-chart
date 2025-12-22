@@ -11,7 +11,6 @@ frontend:
 
   image:
     pullPolicy: IfNotPresent
-    tag: "0.1.0"
 
   port:
     type: NodePort # ClusterIP, NodePort
@@ -26,7 +25,10 @@ backend:
 
   image:
     pullPolicy: IfNotPresent
-    tag: "0.1.0"
+
+  # real client access address info
+  apiUrl: "localhost"
+  apiPort: 30081
 
   port:
     type: NodePort # ClusterIP, NodePort
