@@ -3,6 +3,14 @@ entries:
   translation-ai:
   - apiVersion: v2
     appVersion: 0.1.1
+    created: "2025-12-22T05:52:25.180772011Z"
+    digest: fecba13c699d665428a73bbf41108a1f679d722a9cff9ac8b5679e380306e701
+    name: translation-ai
+    urls:
+    - https://github.com/jiwonp7747/translation-helm-chart/releases/download/translation-ai-0.1.6/translation-ai-0.1.6.tgz
+    version: 0.1.6
+  - apiVersion: v2
+    appVersion: 0.1.1
     created: "2025-12-22T05:26:06.804539061Z"
     digest: 525a34d656747a8711cbd1e77b7c4c5767784b9a8c6e0bf4b30229813c28ae4f
     name: translation-ai
@@ -33,4 +41,4 @@ entries:
     urls:
     - https://github.com/jiwonp7747/translation-helm-chart/releases/download/translation-ai-0.1.2/translation-ai-0.1.2.tgz
     version: 0.1.2
-generated: "2025-12-22T05:26:06.804584526Z"
+generated: "2025-12-22T05:52:25.180792509Z"
