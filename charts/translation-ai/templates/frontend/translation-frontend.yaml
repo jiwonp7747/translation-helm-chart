@@ -22,15 +22,13 @@ spec:
         name: "{{.Values.appName}}-frontend"
         resources: {}
         env:
-          - name: REACT_APP_API_URL
-                    {{- /* 변수 선언 로직을 value 외부에서 먼저 처리 */ -}}
-                    {{- $host := .Values.backend.apiUrl | default "localhost" -}}
-                    {{- $port := .Values.backend.apiPort -}}
-                    {{- if not $port -}}
-                      {{- if eq .Values.backend.port.type "NodePort" -}}
-                        {{- $port = .Values.backend.port.nodePort -}}
-                      {{- else -}}
-                        {{- $port = .Values.backend.port.containerPort -}}
-                      {{- end -}}
-                    {{- end -}}
-            value: {{ printf "http://%s:%s" $host (toString $port) | quote }}
+        - name: REACT_APP_API_URL
+          value: >-
+            http://{{ .Values.backend.apiUrl }}
+          {{- if .Values.backend.apiPort -}}
+              :{{ .Values.backend.apiPort }}
+          {{- else if eq .Values.backend.port.type "NodePort" -}}
+              :{{ .Values.backend.port.nodePort }}
+          {{- else }}
+              :{{.Values.backend.port.containerPort }}}}
+          {{- end -}}
